@@ -1,0 +1,49 @@
+//Math.ceil represenmts that i want to generate a number from one to whatever i set the ceiling to in this case 3.
+//Math.random telss JS that it needs to select a number at random from the parameters set by the Math.ceil.
+function RPS(){
+    var player1 = Math.ceil(Math.random() *3);
+    var player2 = Math.ceil(Math.random() *3);
+
+    var rockImage = "Rock.JPG";
+    var paperImage = "Paper.JPG";
+    var scissorsImage = "Scissors.JPG";
+    //Var represents the individual vaariables or "pieces" of the game.
+    //The variables linked to the pictures act sort of like a HTML id, where you can tell JS to us "rockImage" instead of linking the file name.
+    
+    //document.getElementById is how you pull a specific portion of the HTML code to make it do something.
+    //result is the id created on my html page that Js will overwrite.
+    //.innerHTML is the portion that actually places the changes inside of the HTML
+    document.getElementById("result").innerHTML = " ";
+
+    //If, else if, else statements are a way to set conditions or parameters for your code to follow "rules" 
+    if(player1 == 1){
+        document.getElementById("player1Image").src=rockImage;
+    }
+    else if(player1 ==2){
+        document.getElementById("player1Image").src=paperImage;
+    }
+    else{
+        document.getElementById("player1Image").src=scissorsImage;
+    }
+
+
+    if(player2 == 1){
+        document.getElementById("player2Image").src=rockImage;
+    }
+    else if(player2 ==2){
+        document.getElementById("player2Image").src=paperImage;
+    }
+    else{
+        document.getElementById("player2Image").src=scissorsImage;
+    }
+
+    if (player1 == player2){
+        document.getElementById("result").innerHTML = "DRAW!!";
+    }
+    else if((player1 ==1 && player2 ==3) || (player1 ==2 && player2 ==1) || (player1 ==3 && player2 ==2)){
+        document.getElementById("result").innerHTML = "Player 1 Wins!!"
+    }
+    else{
+        document.getElementById("result").innerHTML = "Player 2 Wins!!"
+    }
+}
